@@ -1,0 +1,12 @@
+.shell>aside{display:flex;position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start}
+@media(min-width:901px){
+  .shell{--rail-width:250px;grid-template-columns:var(--rail-width) minmax(0,1fr);background:linear-gradient(to right,#14213d var(--rail-width),transparent var(--rail-width))}
+  .shell>aside{height:100vh;height:100dvh;box-sizing:border-box}
+  .shell>aside nav{padding-bottom:24px}
+  .shell>aside .ghost{flex-shrink:0}
+}
+.shell>aside nav a{color:white;text-decoration:none}
+.shell>aside nav a:hover,.shell>aside nav a:focus-visible,.shell>aside nav a.active{background:#315cbe}
+.content>[id]{scroll-margin-top:20px}
+.content>div[id]:empty{display:none}
+@media(max-width:900px){.shell{display:block}.shell>aside{position:static;max-height:none}.shell>aside nav{display:flex;flex-wrap:wrap}}
