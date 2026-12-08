@@ -29,6 +29,8 @@ app.use('/api/library', requireAuth, library);
 app.use('/api/hostel', requireAuth, hostel);
 app.use('/api/placements', requireAuth, placements);
 app.use('/api/fees', requireAuth, fees);
+import {guide} from './guide.js';
+app.post('/api/guide',requireAuth,guide);
 app.use('/api/assistant', requireAuth, academicAssistant);
 app.post('/api/auth/login',async(req,res)=>{ const parsed=credentials.safeParse(req.body); if(!parsed.success)return res.status(400).json({error:'Invalid credentials format'}); const user=await prisma.user.findUnique({where:{username:parsed.data.username}}); if(!user||user.status!==UserStatus.ACTIVE||!await passwordVerify(user.passwordHash,parsed.data.password)) return res.status(401).json({error:'Invalid username or password'}); const token=createToken(); await prisma.session.create({data:{tokenHash:sessionHash(token),userId:user.id,expiresAt:new Date(Date.now()+sessionDays*86400000)}}); await prisma.auditLog.create({data:{action:'AUTH_LOGIN',actorId:user.id}}); res.cookie(cookieName,token,{...cookieOptions,maxAge:sessionDays*86400000}); res.json({user:publicUser(user)}); });
 app.post('/api/auth/logout',requireAuth,async(req,res)=>{ const token=req.cookies[cookieName]; if(token)await prisma.session.deleteMany({where:{tokenHash:sessionHash(token)}}); await prisma.auditLog.create({data:{action:'AUTH_LOGOUT',actorId:req.auth!.userId}}); res.clearCookie(cookieName,cookieOptions);res.status(204).end();});
