@@ -9,4 +9,9 @@ export const passwordHash = (password: string) => argon2.hash(password, {type: a
 export const passwordVerify = (hash: string, password: string) => argon2.verify(hash, password);
 export const publicUser = (u: {id:string; institutionalId:string; username:string; displayName:string; role:unknown; department:string; mustChangePassword:boolean; status:unknown}) => ({id:u.id,institutionalId:u.institutionalId,username:u.username,displayName:u.displayName,role:u.role,department:u.department,mustChangePassword:u.mustChangePassword,status:u.status});
 export const cookieName = process.env.SESSION_COOKIE_NAME || 'campuscore_session';
-export const cookieOptions = { httpOnly:true, sameSite:'lax' as const, secure:process.env.COOKIE_SECURE === 'true', path:'/' };
+export const cookieOptions = {
+  httpOnly: true,
+  sameSite: process.env.COOKIE_SECURE === 'true' ? 'none' as const : 'lax' as const,
+  secure: process.env.COOKIE_SECURE === 'true',
+  path: '/',
+};
