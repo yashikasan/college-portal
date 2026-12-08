@@ -31,6 +31,12 @@ export function ClassManagement({ role, api }: { role: string; api: Api }) {
     } catch (cause) { setError((cause as Error).message); }
   }
   useEffect(() => { if (canEnroll || canAllocate) void refresh(); }, [role]);
+  useEffect(() => {
+    const update = () => { if (canEnroll || canAllocate) void refresh(); };
+    window.addEventListener('campuscore:accounts-changed', update);
+    window.addEventListener('focus', update);
+    return () => { window.removeEventListener('campuscore:accounts-changed', update); window.removeEventListener('focus', update); };
+  }, [role]);
   if (!canEnroll && !canAllocate) return null;
 
   async function submit(event: React.FormEvent, path: string, body: object) {
