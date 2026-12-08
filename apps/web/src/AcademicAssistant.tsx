@@ -13,6 +13,6 @@ export function AcademicAssistant({ role, api }: { role: string; api: Api }) {
   }
   return <section className="panel"><p className="eyebrow">ACADEMIC ASSISTANT</p><h2>Ask about your course materials</h2><p className="muted">Answers use text from your accessible PDFs. Check the cited materials for accuracy.</p>
     <form className="account-form" onSubmit={ask}><label>Question<textarea required minLength={3} maxLength={1000} value={question} onChange={event => setQuestion(event.target.value)}/></label><button disabled={busy}>{busy ? 'Looking through materials…' : 'Ask'}</button></form>
-    {error && <p className="error" role="alert">{error}</p>}{answer && <div><p style={{ whiteSpace: 'pre-wrap' }}>{answer}</p>{sources.length > 0 && <><h3>Sources</h3><ul>{sources.map(source => <li key={source.number}>[{source.number}] <a href={`http://localhost:4000/api/materials/${encodeURIComponent(source.materialId)}/file`}>{source.title}</a> · page {source.page}</li>)}</ul></>}</div>}
+    {error && <p className="error" role="alert">{error}</p>}{answer && <div><p style={{ whiteSpace: 'pre-wrap' }}>{answer}</p>{sources.length > 0 && <><h3>Sources</h3><ul>{sources.map(source => <li key={source.number}>[{source.number}] <a href={`https://campuscore-api1.onrender.com/api/materials/${encodeURIComponent(source.materialId)}/file`}>{source.title}</a> · page {source.page}</li>)}</ul></>}</div>}
   </section>;
 }

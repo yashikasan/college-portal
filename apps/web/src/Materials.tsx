@@ -31,7 +31,7 @@ export function Materials({ role, api }: { role: string; api: Api }) {
     if (!file) return;
     try {
       const params = new URLSearchParams({ allocationId, unitId, title, fileName: file.name });
-      const response = await fetch(`http://localhost:4000/api/materials?${params}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/pdf' }, body: file });
+      const response = await fetch(`https://campuscore-api1.onrender.com/api/materials?${params}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/pdf' }, body: file });
       if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || 'Upload failed'); }
       event.currentTarget.reset(); setFile(null); setTitle(''); setMessage('Material uploaded.'); await refresh();
     } catch (cause) { setError((cause as Error).message); }
@@ -44,6 +44,6 @@ export function Materials({ role, api }: { role: string; api: Api }) {
       <label>Title<input required minLength={2} maxLength={120} value={title} onChange={event => setTitle(event.target.value)}/></label>
       <label>PDF file (up to 10 MB)<input required type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] ?? null)}/></label><button>Upload PDF</button>
     </form>}
-    {items.length ? <ul>{items.map(item => <li key={item.id}>{item.allocation.subject.code} · Unit {item.unit.number} · {item.title} ({item.allocation.academicYear}) — <a href={`http://localhost:4000/api/materials/${encodeURIComponent(item.id)}/file`}>{item.fileName}</a></li>)}</ul> : <p className="muted">No materials available.</p>}
+    {items.length ? <ul>{items.map(item => <li key={item.id}>{item.allocation.subject.code} · Unit {item.unit.number} · {item.title} ({item.allocation.academicYear}) — <a href={`https://campuscore-api1.onrender.com/api/materials/${encodeURIComponent(item.id)}/file`}>{item.fileName}</a></li>)}</ul> : <p className="muted">No materials available.</p>}
   </section>;
 }
