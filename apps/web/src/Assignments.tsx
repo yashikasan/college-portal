@@ -1,3 +1,4 @@
+import { API_BASE } from './apiBase';
 import { useEffect, useState } from 'react';
 type Api = (path: string, options?: RequestInit) => Promise<any>;
 type Attachment = { id: string; fileName: string };
@@ -32,12 +33,12 @@ export function Assignments({ role, api }: { role: string; api: Api }) {
     if (!file) return;
     setError(''); setMessage('');
     try {
-      const response = await fetch(`https://campuscore-api1.onrender.com${path}?${new URLSearchParams({ fileName: file.name })}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/pdf' }, body: file });
+      const response = await fetch(`${API_BASE}${path}?${new URLSearchParams({ fileName: file.name })}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/pdf' }, body: file });
       if (!response.ok) { const data = await response.json().catch(() => ({})); throw new Error(data.error || 'Upload failed'); }
       await refresh(); setMessage('Attachment uploaded.');
     } catch (cause) { setError((cause as Error).message); }
   }
-  function download(attachment: Attachment) { return <a href={`https://campuscore-api1.onrender.com/api/assignments/attachments/${encodeURIComponent(attachment.id)}/file`}>{attachment.fileName}</a>; }
+  function download(attachment: Attachment) { return <a href={`${API_BASE}/api/assignments/attachments/${encodeURIComponent(attachment.id)}/file`}>{attachment.fileName}</a>; }
   return <section className="panel"><p className="eyebrow">LEARNING MANAGEMENT</p><h2>Assignments</h2>
     {error && <p className="error" role="alert">{error}</p>}{message && <p className="success" role="status">{message}</p>}
     {teacher && <form className="account-form" onSubmit={event => { event.preventDefault(); void send('/api/assignments', 'POST', { ...form, dueAt: new Date(form.dueAt).toISOString() }); }}>
